@@ -14,9 +14,6 @@ function renderCollections(): void {
 
   mount.innerHTML = collections
     .map((c: Collection, i: number) => {
-      const chips = c.proof
-        .map((p) => `<span class="chip">${p}</span>`)
-        .join("");
       return `
       <article class="card" data-reveal style="--accent:${c.accent};--accent2:${c.accent2};--i:${i}">
         <div class="card__art">
@@ -28,7 +25,6 @@ function renderCollections(): void {
           <p class="card__locale">${c.locale}</p>
           <h3 class="card__name">${c.name}</h3>
           <p class="card__blurb">${c.blurb}</p>
-          <div class="card__chips">${chips}</div>
         </div>
         <div class="card__sheen" aria-hidden="true"></div>
       </article>`;
@@ -240,31 +236,6 @@ function initParticles(): void {
 }
 
 /* ------------------------------------------------------------------ */
-/* VIP form (client-side only — no backend wired yet)                  */
-/* ------------------------------------------------------------------ */
-function initVipForm(): void {
-  const form = document.querySelector<HTMLFormElement>("[data-vip-form]");
-  const msg = document.querySelector<HTMLParagraphElement>("[data-vip-msg]");
-  if (!form || !msg) return;
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = form.querySelector<HTMLInputElement>('input[name="email"]');
-    const value = input?.value.trim() ?? "";
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-    if (!valid) {
-      msg.textContent = "Enter a valid email to join the crew.";
-      msg.dataset.state = "error";
-      input?.focus();
-      return;
-    }
-    msg.textContent = "You're in. Welcome to the movement — check your inbox soon.";
-    msg.dataset.state = "ok";
-    form.reset();
-  });
-}
-
-/* ------------------------------------------------------------------ */
 /* Footer year                                                         */
 /* ------------------------------------------------------------------ */
 function initYear(): void {
@@ -281,7 +252,6 @@ function boot(): void {
   initReveal();
   initScrollFx();
   initParticles();
-  initVipForm();
   initYear();
 }
 
